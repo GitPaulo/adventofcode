@@ -31,15 +31,7 @@ make answer DAY=01 PART=1 ANSWER=1234  # submit
 | `go` | `dayNN/NN.go` | [utils/input.go](utils/input.go) | `import "adventofcode/utils"` |
 | `rust` | `dayNN/NN.rs` | [utils/lib.rs](utils/lib.rs) | `use aoc::*;` (crates in root `Cargo.toml`) |
 
-To add a language, create `scripts/langs/<lang>/` with:
-
-- `template.<ext>`: stub for new days; `<ext>` is the solution's extension.
-- `lang.sh`:
-  - `lang_run <day>`: runs the solution from the day folder.
-  - `lang_init <day>` (optional): idempotent setup.
-  - `LANG_TOOL`/`LANG_INSTALL` (optional): missing-toolchain hint.
-
-See [go](scripts/langs/go/lang.sh) and [rust](scripts/langs/rust/lang.sh).
+To add a language, see [LANGUAGES.md](LANGUAGES.md).
 
 ## Years
 
