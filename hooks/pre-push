@@ -42,7 +42,16 @@ sed -i '/^## Days Completed$/,$d' "$README"
     echo "$TABLE" | tail -n +3 | while read -r line; do
         day=$(echo "$line" | grep -oP '\|\s*\K\d+' | head -1)
         day_padded=$(printf "%02d" "$day")
-        echo "$line [here](day${day_padded}/${day_padded}.go) |" | sed 's/| |/|/'
+        mapfile -t langs < <(solution_langs "$day")
+        if (( ${#langs[@]} > 1 )); then
+            link=""
+            for lang in "${langs[@]}"; do
+                link+="${link:+ · }[${lang}](day${day_padded}/${day_padded}.$(lang_ext "$lang"))"
+            done
+        else
+            link="[here](day${day_padded}/${day_padded}.$(lang_ext "${langs[0]:-go}"))"
+        fi
+        echo "$line $link |" | sed 's/| |/|/'
     done
 } >> "$README"
 

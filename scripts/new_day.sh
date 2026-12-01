@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Scaffold YEAR/dayNN with a solution stub and fetch its input if possible.
-# Usage: ./new_day.sh <day>
+# Usage: ./new_day.sh <day>   (L=<lang> from scripts/langs picks the language, default go)
 
 set -euo pipefail
 
@@ -26,37 +26,25 @@ EOF
 main() {
   local day
   day="$(day_int "${1:-${DAY:-}}")"
+  local -r lang="${L:-go}"
+  load_lang "${lang}"
+  local template file
+  template="$(lang_template "${lang}")"
+  file="$(solution_file "${day}" "${lang}")"
   local -r dir="$(day_dir "${day}")"
-  local -r padded="$(printf '%02d' "${day}")"
+  local -r rel="${file#"${REPO_ROOT}/"}"
 
-  if [[ -e "${dir}/${padded}.go" ]]; then
-    echo "${dir#"${REPO_ROOT}/"}/${padded}.go already exists"
+  if [[ -e "${file}" ]]; then
+    echo "${rel} already exists"
   else
     new_year
     mkdir -p "${dir}"
-    cat > "${dir}/${padded}.go" <<'EOF'
-package main
-
-import (
-	"fmt"
-
-	"adventofcode/utils"
-)
-
-func solve(lines []string) (int, int) {
-	return 0, 0
-}
-
-func main() {
-	lines := utils.ReadLines("input")
-	p1, p2 := solve(lines)
-	fmt.Println("Part 1:", p1)
-	fmt.Println("Part 2:", p2)
-}
-EOF
-    echo "# Day ${day}" > "${dir}/README.md"
-    echo "Created ${dir#"${REPO_ROOT}/"}/${padded}.go"
+    cp "${template}" "${file}"
+    [[ -f "${dir}/README.md" ]] || echo "# Day ${day}" > "${dir}/README.md"
+    echo "Created ${rel}"
   fi
+
+  lang_setup "${day}"
 
   if [[ -n "${AOC_SESSION:-}" && ! -s "${dir}/input" ]]; then
     "${REPO_ROOT}/scripts/fetch_inputs.sh" "${day}" || true

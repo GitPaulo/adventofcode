@@ -1,0 +1,14 @@
+# Rust solutions live in YEAR/dayNN/NN.rs, one binary each.
+# `make new L=rust` appends the [[bin]] entries below; don't hand-edit them.
+
+[package]
+name = "aoc"
+version = "0.1.0"
+edition = "2024"
+publish = false
+autobins = false
+
+[lib]
+path = "utils/lib.rs"
+
+[dependencies]
