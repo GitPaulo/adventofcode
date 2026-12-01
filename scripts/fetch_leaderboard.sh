@@ -1,16 +1,13 @@
 #!/bin/bash
 #
-# Fetch and parse Advent of Code personal leaderboard to markdown table.
+# Fetch and parse Advent of Code personal leaderboard for YEAR to markdown table.
 
 set -euo pipefail
 
-readonly AOC_YEAR=2025
+source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
 main() {
-  if [[ -z "${AOC_SESSION:-}" ]]; then
-    echo "Error: AOC_SESSION not set" >&2
-    exit 1
-  fi
+  require_session
 
   local response status_code html
   response=$(curl -s -w "\n%{http_code}" -H "Cookie: session=${AOC_SESSION}" \

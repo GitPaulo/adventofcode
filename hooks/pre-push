@@ -1,17 +1,21 @@
 #!/bin/bash
+#
+# Refresh the YEAR/README.md leaderboard table before pushing.
 
 set -e
 
 REPO_ROOT=$(git rev-parse --show-toplevel)
 cd "$REPO_ROOT" || exit 1
 
-README="${REPO_ROOT}/README.md"
+source scripts/common.sh
 
-echo "Running pre-push hook..." >&2
+README="${REPO_ROOT}/${AOC_YEAR}/README.md"
 
-# Try to load AOC_SESSION from .env if not already set
-if [[ -z "${AOC_SESSION:-}" ]] && [[ -f "${REPO_ROOT}/.env" ]]; then
-    source "${REPO_ROOT}/.env"
+echo "Running pre-push hook for ${AOC_YEAR}..." >&2
+
+if [[ ! -f "$README" ]]; then
+    echo "Skipping leaderboard update (${AOC_YEAR}/README.md not found)" >&2
+    exit 0
 fi
 
 # Skip if AOC_SESSION not set
@@ -29,7 +33,7 @@ fi
 # Remove everything from "## Days Completed" onwards
 sed -i '/^## Days Completed$/,$d' "$README"
 
-# Build table with solution links
+# Build table with solution links (relative to the year README)
 {
     echo "## Days Completed"
     echo ""
@@ -49,5 +53,9 @@ if git diff --quiet "$README"; then
 fi
 
 git add "$README"
-git commit -m "update leaderboard [git hook]"
-echo "Updated leaderboard in README.md"
+git commit -m "update ${AOC_YEAR} leaderboard [git hook]"
+
+# The refs being pushed were fixed before this hook ran, so abort and let the
+# next push include the leaderboard commit (it will be a no-op update).
+echo "Updated leaderboard in ${AOC_YEAR}/README.md, run git push again to include it" >&2
+exit 1

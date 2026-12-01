@@ -1,32 +1,30 @@
-# Advent of Code 2025
+# Advent of Code
 
-https://adventofcode.com/2025/
+https://adventofcode.com/
+
+Solutions live in `YEAR/dayNN/NN.go`. Each year folder has its own README with a leaderboard.
 
 ## Setup
 
 ```bash
-export AOC_SESSION="" # AOC session cookie
+export AOC_SESSION="" # AOC session cookie (or put it in .env)
 make install-hooks    # Install git hooks
-make inputs           # Fetch inputs
+make inputs           # Fetch inputs for existing days of YEAR
 ```
 
-## Run
+## Usage
+
+`YEAR` defaults to the current event (this year in December, last year otherwise) and `DAY` defaults to today.
 
 ```bash
-make run DAY=01
+make new                               # Scaffold today's day and fetch its input
+make new DAY=01                        # Scaffold a specific day
+make run DAY=01                        # Run a solution
+make answer DAY=01 PART=1 ANSWER=1234  # Submit an answer
+make run YEAR=2025 DAY=01              # Work on another year
 ```
 
-to check answer,
+## Years
 
-```bash
-make answer DAY=01 PART=1 ANSWER=1234
-```
-
-## Days Completed
-
-| Day | Part 1 | Part 2 | Solution |
-|-----|--------|--------|----------|
-|  4 |     >24h |     >24h | [here](day04/04.go) |
-|  3 | 17:25:35 | 19:07:27 | [here](day03/03.go) |
-|  2 | 11:52:09 |        - | [here](day02/02.go) |
-|  1 | 12:30:47 | 13:53:32 | [here](day01/01.go) |
+- [2025](2025/)
+- [2026](2026/)

@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"adventofcode2025/utils"
+	"adventofcode/utils"
 )
 
 func solve(lines []string) (int, int) {
@@ -11,7 +11,7 @@ func solve(lines []string) (int, int) {
 }
 
 func main() {
-	lines, _ := utils.ReadLines("input")
+	lines := utils.ReadLines("input")
 	p1, p2 := solve(lines)
 	fmt.Println("Part 1:", p1)
 	fmt.Println("Part 2:", p2)

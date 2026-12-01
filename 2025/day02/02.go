@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math"
 
-	"adventofcode2025/utils"
+	"adventofcode/utils"
 )
 
 func solve(ranges []string) (int, int) {

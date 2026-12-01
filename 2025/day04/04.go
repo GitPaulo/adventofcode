@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"adventofcode2025/utils"
+	"adventofcode/utils"
 )
 
 func solve(lines [][]byte) (int, int) {
